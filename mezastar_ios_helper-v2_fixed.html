@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="明耀小幫手">
+<title>MEZASTAR 銀河第4彈｜明耀小幫手</title>
+<style>
+  :root {
+    --bg: #F2F2F7;
+    --card: #FFFFFF;
+    --card-soft: #F8F9FB;
+    --text: #1C1C1E;
+    --muted: #8E8E93;
+    --border: #E5E5EA;
+    --blue: #007AFF;
+    --blue-soft: #EAF3FF;
+    --amber: #FF9500;
+    --amber-soft: #FFF5E5;
+    --green: #34C759;
+    --green-soft: #EAFBF0;
+    --red: #FF3B30;
+    --red-soft: #FFECEB;
+    --purple: #AF52DE;
+    --purple-soft: #F7ECFC;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    --radius-lg: 20px;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "PingFang TC", "Noto Sans TC", sans-serif;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 96px;
+    touch-action: manipulation;
+  }
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px 16px 20px;
+  }
+  header {
+    padding: 6px 4px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: var(--text);
+  }
+  .pill-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    align-self: flex-start;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+  .view-section {
+    display: none;
+  }
+  .view-section.active {
+    display: block;
+  }
+  .ios-card {
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    margin-bottom: 14px;
+    box-shadow: var(--shadow);
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    font-size: 1.02rem;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .card-sub {
+    font-size: 0.78rem;
+    color: var(--blue);
+    font-weight: 600;
+  }
+  .segmented-control {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: #E5E5EA;
+    padding: 3px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    gap: 3px;
+  }
+  .seg-btn {
+    background: transparent;
+    border: none;
+    border-radius: 9px;
+    padding: 8px 4px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #636366;
+    text-align: center;
+  }
+  .seg-btn.active {
+    background: #FFFFFF;
+    color: var(--text);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+  .seg-btn .sub {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 500;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .seg-btn.active .sub {
+    color: var(--blue);
+  }
+  .section-label {
+    font-size: 0.82rem;
+    color: #636366;
+    margin: 12px 0 8px;
+    font-weight: 600;
+  }
+  .slot-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .slot-pill {
+    background: var(--card-soft);
+    border: 1.5px dashed #D1D1D6;
+    border-radius: 12px;
+    padding: 9px 6px;
+    font-size: 0.8rem;
+    text-align: center;
+    color: var(--muted);
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .slot-pill.filled {
+    border-style: solid;
+    border-color: var(--blue);
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-weight: 700;
+  }
+  .slot-pill.star6 {
+    border-color: var(--amber);
+    background: var(--amber-soft);
+    color: #C97200;
+  }
+  .btn-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .btn-grid.three-col {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .chip-btn {
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 11px 8px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+  }
+  .chip-btn:active {
+    background: #E5E5EA;
+  }
+  .chip-btn.s6 {
+    background: var(--amber-soft);
+    border-color: #FFE0B2;
+    color: #B86500;
+  }
+  .chip-btn.s5 {
+    background: var(--purple-soft);
+    border-color: #EBD2F8;
+    color: #8932B8;
+  }
+  .drop-btn {
+    background: var(--card-soft);
+    border: 1.5px solid var(--border);
+    color: #3A3A3C;
+    padding: 11px 8px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .drop-btn.active {
+    background: var(--green);
+    border-color: var(--green);
+    color: #FFFFFF;
+  }
+  .drop-btn.active.warn {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: #FFFFFF;
+  }
+  .drop-btn.active.stop {
+    background: var(--red);
+    border-color: var(--red);
+    color: #FFFFFF;
+  }
+  .verdict-card {
+    background: var(--card-soft);
+    border-radius: 16px;
+    padding: 14px;
+    border: 1px solid var(--border);
+  }
+  .verdict-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .status-pill {
+    font-size: 0.92rem;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 999px;
+  }
+  .pill-go {
+    background: var(--green-soft);
+    color: #1E8E3E;
+  }
+  .pill-probe {
+    background: var(--amber-soft);
+    color: #C97200;
+  }
+  .pill-stop {
+    background: var(--red-soft);
+    color: #D93025;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .kpi-box {
+    background: #FFFFFF;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .kpi-label {
+    font-size: 0.74rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .kpi-val {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-top: 2px;
+  }
+  .advice-list {
+    margin: 6px 0 0 0;
+    padding-left: 18px;
+    font-size: 0.85rem;
+    color: #3A3A3C;
+  }
+  .advice-list li {
+    margin-bottom: 5px;
+  }
+  .ios-list-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.82rem;
+  }
+  .ios-list-table th {
+    text-align: left;
+    color: var(--muted);
+    font-weight: 600;
+    padding: 6px 4px;
+    border-bottom: 1px solid var(--border);
+  }
+  .ios-list-table td {
+    padding: 9px 4px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+  .ios-list-table tr:last-child td {
+    border-bottom: none;
+  }
+  .action-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .ios-btn {
+    flex: 1;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 12px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-align: center;
+  }
+  .btn-blue {
+    background: var(--blue);
+    color: #FFFFFF;
+  }
+  .btn-green {
+    background: var(--green);
+    color: #FFFFFF;
+  }
+  .btn-gray {
+    background: #E5E5EA;
+    color: var(--text);
+  }
+  .btn-red-soft {
+    background: var(--red-soft);
+    color: var(--red);
+  }
+  .boss-card {
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .boss-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    gap: 6px;
+  }
+  .boss-name {
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .boss-type {
+    font-size: 0.72rem;
+    background: #FFFFFF;
+    padding: 3px 8px;
+    border-radius: 999px;
+    color: #636366;
+    border: 1px solid var(--border);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .boss-row {
+    font-size: 0.83rem;
+    margin-top: 4px;
+    color: #3A3A3C;
+  }
+  .weak-text {
+    color: #1E8E3E;
+    font-weight: 700;
+  }
+  .team-text {
+    color: var(--blue);
+    font-weight: 600;
+  }
+  .del-pill {
+    background: var(--red-soft);
+    color: var(--red);
+    border: none;
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+  .form-group {
+    margin-bottom: 12px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 0.8rem;
+    color: #636366;
+    margin-bottom: 5px;
+    font-weight: 600;
+  }
+  .ios-input, .ios-select, .ios-textarea {
+    width: 100%;
+    background: var(--card-soft);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    outline: none;
+  }
+  .ios-textarea {
+    min-height: 70px;
+    resize: vertical;
+  }
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .tag-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+  .tag-chip {
+    background: var(--amber-soft);
+    color: #B86500;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tag-chip button {
+    background: rgba(184, 101, 0, 0.15);
+    border: none;
+    color: #B86500;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-weight: 800;
+    padding: 0;
+    line-height: 1;
+  }
+  .memo-banner {
+    background: var(--amber-soft);
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 0.82rem;
+    color: #9A5500;
+    font-weight: 600;
+    margin-bottom: 14px;
+    white-space: pre-wrap;
+  }
+  .bottom-tab-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.95);
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 0 calc(10px + env(safe-area-inset-bottom));
+    z-index: 9999;
+  }
+  .tab-item {
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    color: var(--muted);
+    font-size: 0.74rem;
+    font-weight: 700;
+    flex: 1;
+    padding: 4px 0;
+  }
+  .tab-item .icon {
+    font-size: 1.35rem;
+    line-height: 1.2;
+  }
+  .tab-item.active {
+    color: var(--blue);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1 id="appMainTitle">⚡ 明耀之星 銀河4彈</h1>
+    <div class="pill-badge" id="appSubBadge">🎯 打完不投草（1 局推進 1 張卡）</div>
+  </header>
+
+  <!-- 分頁一：卡序追蹤器 -->
+  <div id="viewTracker" class="view-section active">
+    <div id="memoDisplayBox" class="memo-banner" style="display:none;"></div>
+
+    <div class="ios-card">
+      <div class="card-header">
+        <span class="card-title">🎮 連續 3 局紀錄</span>
+        <span class="card-sub" id="activeRoundLabel">編輯中：第 1 局</span>
+      </div>
+
+      <div class="segmented-control">
+        <button type="button" class="seg-btn active" data-action="switch-round" data-round="0" id="tab0">
+          第 1 局
+          <span class="sub" id="tabSub0">尚未輸入</span>
+        </button>
+        <button type="button" class="seg-btn" data-action="switch-round" data-round="1" id="tab1">
+          第 2 局
+          <span class="sub" id="tabSub1">尚未輸入</span>
+        </button>
+        <button type="button" class="seg-btn" data-action="switch-round" data-round="2" id="tab2">
+          第 3 局
+          <span class="sub" id="tabSub2">尚未輸入</span>
+        </button>
+      </div>
+
+      <div class="section-label">📍 地圖出現的 3 隻角色（點已選可取消）</div>
+      <div class="slot-row" id="mapSlots">
+        <div class="slot-pill" data-action="remove-slot" data-slot="0">空位 1</div>
+        <div class="slot-pill" data-action="remove-slot" data-slot="1">空位 2</div>
+        <div class="slot-pill" data-action="remove-slot" data-slot="2">空位 3</div>
+      </div>
+
+      <div class="section-label">⭐ 6星關鍵訊號</div>
+      <div class="btn-grid" id="sixStarBtnGrid"></div>
+
+      <div class="section-label">✨ 5星 / 一般低星角色</div>
+      <div class="btn-grid three-col">
+        <button type="button" class="chip-btn s5" data-action="add-map" data-name="5星角色" data-star="5">5★ 寶可夢</button>
+        <button type="button" class="chip-btn" data-action="add-map" data-name="4星角色" data-star="4">4★ 寶可夢</button>
+        <button type="button" class="chip-btn" data-action="add-map" data-name="2~3星角色" data-star="2">2~3★ 普卡</button>
+      </div>
+
+      <div class="section-label" style="margin-top:14px;">💿 本局實際掉出印製的卡匣</div>
+      <div class="btn-grid">
+        <button type="button" class="drop-btn" id="drop_23" data-action="set-drop" data-star="2" data-label="2~3★ 普卡">2~3★ 普卡</button>
+        <button type="button" class="drop-btn" id="drop_4" data-action="set-drop" data-star="4" data-label="4★ 銀卡">4★ 銀卡</button>
+        <button type="button" class="drop-btn" id="drop_5" data-action="set-drop" data-star="5" data-label="5★ 紫卡">5★ 紫卡</button>
+        <button type="button" class="drop-btn" id="drop_6" data-action="set-drop" data-star="6" data-label="6★ 彩卡(大獎)">6★ 彩卡！</button>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="ios-btn btn-gray" data-action="clear-round">清除本局</button>
+        <button type="button" class="ios-btn btn-red-soft" data-action="reset-all">全部重設</button>
+      </div>
+    </div>
+
+    <div class="ios-card">
+      <div class="card-header">
+        <span class="card-title">🔮 即時診斷與局數預估</span>
+        <span style="font-size:0.76rem; color:var(--muted);" id="totalCardsBadge">每條 28 張</span>
+      </div>
+
+      <div class="verdict-card">
+        <div class="verdict-top">
+          <span style="font-size:0.84rem; color:#636366; font-weight:600;">行動建議</span>
+          <span class="status-pill pill-probe" id="verdictBadge">等待輸入資料</span>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">稀有位狀態推估</div>
+            <div class="kpi-val" id="rareStatus">—</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">預計再打幾局下卡</div>
+            <div class="kpi-val" id="estRounds">—</div>
+          </div>
+        </div>
+
+        <ul class="advice-list" id="adviceList">
+          <li>請依序點選第 1～3 局的「地圖 3 隻角色」與「實際掉落卡匣」，系統將自動推算剩餘局數。</li>
+        </ul>
+      </div>
+
+      <table class="ios-list-table">
+        <thead>
+          <tr>
+            <th style="width:18%;">局數</th>
+            <th style="width:52%;">地圖出現 (3隻)</th>
+            <th style="width:30%;">實際掉卡</th>
+          </tr>
+        </thead>
+        <tbody id="summaryBody">
+          <tr><td>第 1 局</td><td>—</td><td>—</td></tr>
+          <tr><td>第 2 局</td><td>—</td><td>—</td></tr>
+          <tr><td>第 3 局</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 分頁二：6星剋屬與陣容速查 -->
+  <div id="viewCounter" class="view-section">
+    <div class="ios-card">
+      <div class="card-header">
+        <span class="card-title">⚔️ 6星剋屬與陣容速查</span>
+        <button type="button" class="ios-btn btn-blue" style="flex:0 0 auto; padding:5px 12px; font-size:0.78rem; border-radius:999px;" data-action="nav" data-view="settings">+ 新增攻略</button>
+      </div>
+
+      <div class="boss-card" style="background: var(--blue-soft); border-color: #B6D8FF;">
+        <div class="boss-head">
+          <span class="boss-name" style="color:var(--blue);">💡 通用萬金油帶卡公式</span>
+          <span class="boss-type">一組通關</span>
+        </div>
+        <div class="boss-row"><strong>推薦帶法：</strong><span class="team-text" id="universalTeamDisplay">1 隻水/地面主力 + 1 隻冰/妖精打手 + 1 隻高攻萬用角</span></div>
+        <div class="boss-row" style="color:#556987; font-size:0.78rem;">遇到多數 6 星時，優先派雙倍剋屬角搶先攻，雙機聯手可更快打滿捕獲條。</div>
+      </div>
+
+      <div id="bossListContainer"></div>
+    </div>
+  </div>
+
+  <!-- 分頁三：自訂編輯與分享 -->
+  <div id="viewSettings" class="view-section">
+    <div class="ios-card">
+      <div class="card-header">
+        <span class="card-title">⚙️ 彈數標題與打法參數</span>
+      </div>
+      <div class="form-group">
+        <label>網頁主標題（未來換銀河第5彈可直接改）</label>
+        <input type="text" class="ios-input" id="cfgTitle">
+      </div>
+      <div class="grid-2col">
+        <div class="form-group">
+          <label>每局推進張數</label>
+          <select class="ios-select" id="cfgCardsPerRound">
+            <option value="1">1 張/局（不投草）</option>
+            <option value="2">2 張/局（偶爾補草）</option>
+            <option value="3">3 張/局（固定投2草）</option>
+            <option value="4">4 張/局（每局全投滿）</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>單條卡序總張數</label>
+          <input type="number" class="ios-input" id="cfgTotalCards" min="10" max="100">
+        </div>
+      </div>
+      <div class="grid-2col">
+        <div class="form-group">
+          <label>雙6星訊號剩餘張數</label>
+          <input type="text" class="ios-input" id="cfgNearRange" placeholder="例如：2-5">
+        </div>
+        <div class="form-group">
+          <label>前導訊號剩餘張數</label>
+          <input type="text" class="ios-input" id="cfgMidRange" placeholder="例如：4-8">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>通用萬金油帶卡公式</label>
+        <input type="text" class="ios-input" id="cfgUniversalTeam">
+      </div>
+      <div class="form-group">
+        <label>現場備忘錄（顯示於首頁最上方）</label>
+        <textarea class="ios-textarea" id="cfgMemo" placeholder="例如：湯姆熊左側機台剛出固拉多；主力帶水箭龜＋捷克羅姆＋白馬蕾冠王"></textarea>
+      </div>
+      <button type="button" class="ios-btn btn-blue" style="width:100%;" data-action="save-config">💾 儲存設定</button>
+    </div>
+
+    <div class="ios-card">
+      <div class="card-header">
+        <span class="card-title">⭐ 編輯 6 星地圖按鈕</span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <input type="text" class="ios-input" id="newSixStarName" placeholder="輸入新角色名稱（如：阿爾宙斯）">
+        <button type="button" class="ios-btn btn-blue" style="flex:0 0 76px;" data-action="add-six-star">新增</button>
+      </div>
+      <div class="tag-chip-list" id="sixStarChipList"></div>
+    </div>
+
+    <div class="ios-card">
+      <div class="card-header">
+        <span class="card-title">⚔️ 新增 6 星剋屬攻略</span>
+      </div>
+      <div class="form-group">
+        <label>角色編號與名稱</label>
+        <input type="text" class="ios-input" id="newBossName" placeholder="例如：2-5-001 帝牙盧卡">
+      </div>
+      <div class="form-group">
+        <label>本體與招式屬性</label>
+        <input type="text" class="ios-input" id="newBossType" placeholder="例如：本體：鋼/龍｜招式：鋼">
+      </div>
+      <div class="form-group">
+        <label>有效剋屬（弱點）</label>
+        <input type="text" class="ios-input" id="newBossWeak" placeholder="例如：格鬥、地面（2倍）">
+      </div>
+      <div class="form-group">
+        <label>推薦打手陣容</label>
+        <input type="text" class="ios-input" id="newBossTeam" placeholder="例如：原始固拉多、路卡利歐、蒼響">
+      </div>
+      <button type="button" class="ios-btn btn-blue" style="width:100%;" data-action="add-boss">➕ 新增至剋屬速查表</button>
+    </div>
+
+    <div class="ios-card">
+      <div class="card-header">
+        <span class="card-title">🔗 同步分享與檔案匯出</span>
+      </div>
+      <p style="font-size:0.8rem; color:#636366; margin-top:0;">
+        改好新彈數或角色後，可複製設定碼傳給夥伴一鍵同步，或直接下載包含最新設定的新網頁檔。
+      </p>
+      <div class="action-row" style="margin-bottom:8px;">
+        <button type="button" class="ios-btn btn-green" data-action="copy-share">📋 複製同步碼</button>
+        <button type="button" class="ios-btn btn-gray" data-action="import-share">📥 貼上同步碼</button>
+      </div>
+      <div class="action-row">
+        <button type="button" class="ios-btn btn-blue" data-action="export-html">⬇️ 下載更新版網頁</button>
+        <button type="button" class="ios-btn btn-red-soft" data-action="restore-default">恢復預設</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 底部 iOS 原生風格分頁列 -->
+<nav class="bottom-tab-bar">
+  <button type="button" class="tab-item active" id="navTracker" data-action="nav" data-view="tracker">
+    <span class="icon">🎯</span>
+    <span>卡序判斷</span>
+  </button>
+  <button type="button" class="tab-item" id="navCounter" data-action="nav" data-view="counter">
+    <span class="icon">⚔️</span>
+    <span>剋屬陣容</span>
+  </button>
+  <button type="button" class="tab-item" id="navSettings" data-action="nav" data-view="settings">
+    <span class="icon">⚙️</span>
+    <span>自訂編輯</span>
+  </button>
+</nav>
+
+<script>
+  var defaultConfig = {
+    title: "⚡ 明耀之星 銀河4彈",
+    cardsPerRound: 1,
+    totalCards: 28,
+    nearRange: "2-5",
+    midRange: "4-8",
+    universalTeam: "1 隻水/地面主力 + 1 隻冰/妖精打手 + 1 隻高攻萬用角",
+    memo: "",
+    sixStars: [
+      "原始蓋歐卡", "原始固拉多", "索爾迦雷歐", "露奈雅拉", "薩戮德",
+      "妙蛙花(超極巨)", "噴火龍(超極巨)", "水箭龜(超極巨)", "烈咬陸鯊", "戟脊龍"
+    ],
+    bosses: [
+      { name: "2-4-001 原始蓋歐卡", type: "水｜招式：水", weak: "電、草（2倍傷害）", team: "捷克羅姆、闇黑酋雷姆、密勒頓、薩戮德、轟擂金剛猩" },
+      { name: "2-4-002 原始固拉多", type: "地面/火｜招式：地面", weak: "水（4倍雙重剋制！首選）｜地面（2倍）", team: "原始蓋歐卡、蓋歐卡、水箭龜、巨沼怪、水君" },
+      { name: "2-4-003 妙蛙花（超極巨）", type: "草/毒｜招式：草", weak: "火、冰、飛行、超能力（2倍）", team: "噴火龍、焰白酋雷姆、鳳王、超夢、酋雷姆" },
+      { name: "2-4-004 噴火龍（超極巨）", type: "火/飛行｜招式：火", weak: "岩石（4倍雙重剋制！）｜水、電（2倍）", team: "班基拉斯、原始蓋歐卡、捷克羅姆、水箭龜" },
+      { name: "2-4-005 水箭龜（超極巨）", type: "水｜招式：水", weak: "電、草（2倍傷害）", team: "捷克羅姆、密勒頓、闇黑酋雷姆、妙蛙花、薩戮德" },
+      { name: "2-4-006 索爾迦雷歐", type: "超能/鋼｜招式：鋼＋超能", weak: "火、地面、幽靈、惡（2倍）", team: "原始固拉多、噴火龍、露奈雅拉、黑馬蕾冠王、達克萊伊" },
+      { name: "2-4-007 露奈雅拉", type: "超能/幽靈｜招式：幽靈＋妖精", weak: "幽靈、惡（4倍雙重剋制！）", team: "黑馬蕾冠王、露奈雅拉、達克萊伊、伊裴爾塔爾、耿鬼" },
+      { name: "2-4-008 薩戮德", type: "惡/草｜招式：草＋惡", weak: "蟲（4倍雙重剋制！）｜火、冰、格鬥、飛行、毒、妖精（2倍）", team: "噴火龍、焰白酋雷姆、蒼響、哲爾尼亞斯、路卡利歐" },
+      { name: "2-4-009 烈咬陸鯊（Z招式）", type: "龍/地面｜招式：地面/龍", weak: "冰（4倍雙重剋制！）｜龍、妖精（2倍）", team: "白馬蕾冠王、酋雷姆、焰白酋雷姆、哲爾尼亞斯、戟脊龍" },
+      { name: "2-4-010 戟脊龍", type: "龍/冰｜招式：冰/龍", weak: "格鬥、岩石、鋼、龍、妖精（2倍）", team: "蒼響、藏瑪然特、索爾迦雷歐、哲爾尼亞斯、路卡利歐" }
+    ]
+  };
+
+  var appConfig = JSON.parse(JSON.stringify(defaultConfig));
+  var rounds = [
+    { map: [], dropStar: null, dropLabel: '' },
+    { map: [], dropStar: null, dropLabel: '' },
+    { map: [], dropStar: null, dropLabel: '' }
+  ];
+  var currentRound = 0;
+
+  function saveAllStorage() {
+    try {
+      window.localStorage.setItem('mezastar_rounds_v5', JSON.stringify(rounds));
+      window.localStorage.setItem('mezastar_config_v5', JSON.stringify(appConfig));
+    } catch (e) {}
+  }
+
+  function loadAllStorage() {
+    try {
+      var savedRounds = window.localStorage.getItem('mezastar_rounds_v5');
+      if (savedRounds) {
+        var parsed = JSON.parse(savedRounds);
+        if (Array.isArray(parsed) && parsed.length === 3) {
+          for (var i = 0; i < 3; i++) rounds[i] = parsed[i];
+        }
+      }
+      var savedCfg = window.localStorage.getItem('mezastar_config_v5');
+      if (savedCfg) {
+        var parsedCfg = JSON.parse(savedCfg);
+        for (var k in parsedCfg) {
+          if (parsedCfg.hasOwnProperty(k)) appConfig[k] = parsedCfg[k];
+        }
+      }
+    } catch (e) {}
+  }
+
+  function switchMainView(view) {
+    var views = ['tracker', 'counter', 'settings'];
+    for (var i = 0; i < views.length; i++) {
+      var v = views[i];
+      var cap = v.charAt(0).toUpperCase() + v.slice(1);
+      var sec = document.getElementById('view' + cap);
+      var nav = document.getElementById('nav' + cap);
+      if (sec) sec.classList.toggle('active', v === view);
+      if (nav) nav.classList.toggle('active', v === view);
+    }
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  function applyConfigToUI() {
+    document.getElementById('appMainTitle').textContent = appConfig.title;
+    var modeText = appConfig.cardsPerRound === 1
+      ? '打完不投草（1 局推進 1 張卡）'
+      : '自訂推進速度（1 局推進 ' + appConfig.cardsPerRound + ' 張卡）';
+    document.getElementById('appSubBadge').textContent = '🎯 ' + modeText;
+    document.getElementById('totalCardsBadge').textContent = '每條 ' + (appConfig.totalCards || 28) + ' 張';
+    document.getElementById('universalTeamDisplay').textContent = appConfig.universalTeam || defaultConfig.universalTeam;
+
+    var memoBox = document.getElementById('memoDisplayBox');
+    if (appConfig.memo && appConfig.memo.trim() !== '') {
+      memoBox.style.display = 'block';
+      memoBox.textContent = '📝 現場備忘：' + appConfig.memo.trim();
+    } else {
+      memoBox.style.display = 'none';
+    }
+
+    var grid = document.getElementById('sixStarBtnGrid');
+    grid.innerHTML = '';
+    for (var i = 0; i < appConfig.sixStars.length; i++) {
+      var name = appConfig.sixStars[i];
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip-btn s6';
+      btn.textContent = '6★ ' + name;
+      btn.setAttribute('data-action', 'add-map');
+      btn.setAttribute('data-name', name);
+      btn.setAttribute('data-star', '6');
+      grid.appendChild(btn);
+    }
+
+    var bossContainer = document.getElementById('bossListContainer');
+    bossContainer.innerHTML = '';
+    for (var j = 0; j < appConfig.bosses.length; j++) {
+      var b = appConfig.bosses[j];
+      var card = document.createElement('div');
+      card.className = 'boss-card';
+      card.innerHTML =
+        '<div class="boss-head">' +
+          '<span class="boss-name">' + b.name + '</span>' +
+          '<div style="display:flex; align-items:center; gap:5px;">' +
+            '<span class="boss-type">' + b.type + '</span>' +
+            '<button type="button" class="del-pill" data-action="del-boss" data-idx="' + j + '">刪除</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="boss-row"><span class="weak-text">有效剋屬：</span>' + b.weak + '</div>' +
+        '<div class="boss-row"><span class="team-text">推薦打手：</span>' + b.team + '</div>';
+      bossContainer.appendChild(card);
+    }
+
+    document.getElementById('cfgTitle').value = appConfig.title;
+    document.getElementById('cfgCardsPerRound').value = String(appConfig.cardsPerRound);
+    document.getElementById('cfgTotalCards').value = appConfig.totalCards || 28;
+    document.getElementById('cfgNearRange').value = appConfig.nearRange || '2-5';
+    document.getElementById('cfgMidRange').value = appConfig.midRange || '4-8';
+    document.getElementById('cfgUniversalTeam').value = appConfig.universalTeam || '';
+    document.getElementById('cfgMemo').value = appConfig.memo || '';
+
+    var chipList = document.getElementById('sixStarChipList');
+    chipList.innerHTML = '';
+    for (var k = 0; k < appConfig.sixStars.length; k++) {
+      var chip = document.createElement('span');
+      chip.className = 'tag-chip';
+      chip.innerHTML = appConfig.sixStars[k] + ' <button type="button" data-action="del-six" data-idx="' + k + '">×</button>';
+      chipList.appendChild(chip);
+    }
+  }
+
+  function switchRound(idx) {
+    currentRound = idx;
+    for (var i = 0; i < 3; i++) {
+      document.getElementById('tab' + i).classList.toggle('active', i === idx);
+    }
+    document.getElementById('activeRoundLabel').textContent = '編輯中：第 ' + (idx + 1) + ' 局';
+    renderUI();
+  }
+
+  function addMapPoke(name, star) {
+    var r = rounds[currentRound];
+    if (r.map.length >= 3) r.map.shift();
+    r.map.push({ name: name, star: star });
+    saveAllStorage();
+    renderUI();
+  }
+
+  function removeMapSlot(slotIdx) {
+    var r = rounds[currentRound];
+    if (r.map[slotIdx]) {
+      r.map.splice(slotIdx, 1);
+      saveAllStorage();
+      renderUI();
+    }
+  }
+
+  function setDrop(star, label) {
+    var r = rounds[currentRound];
+    r.dropStar = star;
+    r.dropLabel = label;
+    saveAllStorage();
+    renderUI();
+
+    if (r.map.length === 3 && currentRound < 2) {
+      setTimeout(function() { switchRound(currentRound + 1); }, 220);
+    }
+  }
+
+  function renderUI() {
+    var r = rounds[currentRound];
+    var slotsContainer = document.getElementById('mapSlots');
+    slotsContainer.innerHTML = '';
+    for (var i = 0; i < 3; i++) {
+      var div = document.createElement('div');
+      div.setAttribute('data-action', 'remove-slot');
+      div.setAttribute('data-slot', String(i));
+      if (r.map[i]) {
+        div.className = 'slot-pill filled' + (r.map[i].star === 6 ? ' star6' : '');
+        div.textContent = r.map[i].name;
+      } else {
+        div.className = 'slot-pill';
+        div.textContent = '空位 ' + (i + 1);
+      }
+      slotsContainer.appendChild(div);
+    }
+
+    var dropMap = { 2: 'drop_23', 4: 'drop_4', 5: 'drop_5', 6: 'drop_6' };
+    for (var k in dropMap) {
+      var btn = document.getElementById(dropMap[k]);
+      btn.className = 'drop-btn';
+      if (r.dropStar === Number(k)) {
+        btn.classList.add('active');
+        if (Number(k) === 5) btn.classList.add('warn');
+        if (Number(k) === 6) btn.classList.add('stop');
+      }
+    }
+
+    var tbody = document.getElementById('summaryBody');
+    tbody.innerHTML = '';
+    for (var j = 0; j < 3; j++) {
+      var item = rounds[j];
+      var sub = document.getElementById('tabSub' + j);
+      var names = [];
+      for (var m = 0; m < item.map.length; m++) names.push(item.map[m].name);
+      var mapText = names.length > 0 ? names.join('、') : '未選地圖';
+      var dropText = item.dropLabel ? item.dropLabel : '未選掉卡';
+      sub.textContent = (names.length > 0 || item.dropLabel) ? (item.dropLabel || '已選地圖') : '尚未輸入';
+
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td><strong>第 ' + (j + 1) + ' 局</strong></td><td>' + mapText + '</td><td>' + dropText + '</td>';
+      tbody.appendChild(tr);
+    }
+
+    analyzeRounds();
+  }
+
+  function parseRange(rangeStr, fallbackMin, fallbackMax) {
+    var parts = String(rangeStr || '').split(/[-~～]/);
+    var nums = [];
+    for (var i = 0; i < parts.length; i++) {
+      var n = parseInt(parts[i].trim(), 10);
+      if (!isNaN(n)) nums.push(n);
+    }
+    if (nums.length >= 2) return [nums[0], nums[1]];
+    if (nums.length === 1) return [nums[0], nums[0]];
+    return [fallbackMin, fallbackMax];
+  }
+
+  function calcRoundRange(minCards, maxCards) {
+    var cpr = appConfig.cardsPerRound || 1;
+    var minR = Math.max(1, Math.ceil(minCards / cpr));
+    var maxR = Math.max(minR, Math.ceil(maxCards / cpr));
+    return minR === maxR ? ('約 ' + minR + ' 局') : ('約 ' + minR + ' ～ ' + maxR + ' 局');
+  }
+
+  function analyzeRounds() {
+    var validRounds = [];
+    for (var i = 0; i < rounds.length; i++) {
+      if (rounds[i].map.length > 0 || rounds[i].dropStar !== null) {
+        validRounds.push(rounds[i]);
+      }
+    }
+
+    var badge = document.getElementById('verdictBadge');
+    var rareStatus = document.getElementById('rareStatus');
+    var estRounds = document.getElementById('estRounds');
+    var adviceList = document.getElementById('adviceList');
+
+    var nearArr = parseRange(appConfig.nearRange, 2, 5);
+    var midArr = parseRange(appConfig.midRange, 4, 8);
+    var totalCards = appConfig.totalCards || 28;
+
+    if (validRounds.length === 0) {
+      badge.className = 'status-pill pill-probe';
+      badge.textContent = '等待輸入資料';
+      rareStatus.textContent = '—';
+      estRounds.textContent = '—';
+      adviceList.innerHTML = '<li>請依序點選第 1～3 局的「地圖 3 隻角色」與「實際掉落卡匣」，系統將依目前設定（<strong>1 局推進 ' + appConfig.cardsPerRound + ' 張</strong>）為你估算。</li>';
+      return;
+    }
+
+    var dropped6Star = false;
+    var dropped6StarIndex = -1;
+    var map6StarCount = 0;
+    var map5StarCount = 0;
+    var drop5StarCount = 0;
+    var lowOnlyRounds = 0;
+    var detectedTargets = [];
+
+    for (var idx = 0; idx < validRounds.length; idx++) {
+      var r = validRounds[idx];
+      if (r.dropStar === 6) {
+        dropped6Star = true;
+        dropped6StarIndex = idx;
+      }
+      if (r.dropStar === 5) drop5StarCount++;
+
+      var hasHighMap = false;
+      for (var m = 0; m < r.map.length; m++) {
+        var poke = r.map[m];
+        if (poke.star === 6) {
+          map6StarCount++;
+          hasHighMap = true;
+          if (detectedTargets.indexOf(poke.name) === -1) detectedTargets.push(poke.name);
+        } else if (poke.star === 5) {
+          map5StarCount++;
+          hasHighMap = true;
+        }
+      }
+
+      if (!hasHighMap && r.map.length >= 2 && (r.dropStar === null || r.dropStar <= 4)) {
+        lowOnlyRounds++;
+      }
+    }
+
+    var targetStr = detectedTargets.length > 0 ? ('（偵測到：' + detectedTargets.join('、') + '）') : '';
+
+    if (dropped6Star) {
+      var afterRounds = validRounds.length - 1 - dropped6StarIndex;
+      var latestRound = validRounds[validRounds.length - 1];
+      var latestHas6Map = false;
+      for (var x = 0; x < latestRound.map.length; x++) {
+        if (latestRound.map[x].star === 6) latestHas6Map = true;
+      }
+
+      if (afterRounds === 0 || !latestHas6Map) {
+        badge.className = 'status-pill pill-stop';
+        badge.textContent = '建議止損換台';
+        rareStatus.textContent = '本條大獎已出';
+        estRounds.textContent = '不建議續追';
+        adviceList.innerHTML =
+          '<li>本輪紀錄中<strong>已掉出 6 星彩卡</strong>，該條卡序（共 ' + totalCards + ' 張）的稀有配額極可能已經釋放完畢。</li>' +
+          '<li>依目前推進速度，從頭墊到下一條卡序預估需再打 <strong>' + calcRoundRange(Math.round(totalCards * 0.55), Math.round(totalCards * 0.9)) + '</strong>，直接換台更划算。</li>';
+      } else {
+        badge.className = 'status-pill pill-probe';
+        badge.textContent = '雙大獎條？再探 1~2 局';
+        rareStatus.textContent = '疑似雙6星卡序';
+        estRounds.textContent = calcRoundRange(nearArr[0], nearArr[1]);
+        adviceList.innerHTML =
+          '<li>掉出 6 星後，最新一局地圖<strong>再次閃現 6 星訊號</strong>' + targetStr + '，代表可能遇到「單條雙 6 星」或剛銜接新卡序。</li>' +
+          '<li>建議再探 <strong>1～2 局</strong>；若沒進大獎區就立刻撤退。</li>';
+      }
+      return;
+    }
+
+    if (map6StarCount >= 2) {
+      badge.className = 'status-pill pill-go';
+      badge.textContent = '強力續打！準備雙機聯手';
+      rareStatus.textContent = '確定有稀有位（極近）';
+      estRounds.textContent = calcRoundRange(nearArr[0], nearArr[1]);
+      adviceList.innerHTML =
+        '<li>連續出現多次 6 星地圖訊號' + targetStr + '但尚未下卡，代表<strong>6 星稀有位就在前方卡盤中</strong>。</li>' +
+        '<li>依目前推進速度（1 局 ' + appConfig.cardsPerRound + ' 張），預計再打 <strong>' + calcRoundRange(nearArr[0], nearArr[1]) + '</strong> 就會進入放卡區間。</li>' +
+        '<li><strong>實戰建議</strong>：現在是最佳時機，建議直接<strong>雙機錯開投幣觸發聯手對戰</strong>！</li>';
+      return;
+    }
+
+    if (map6StarCount === 1 || (map5StarCount + drop5StarCount) >= 2) {
+      badge.className = 'status-pill pill-go';
+      badge.textContent = '建議繼續打（接近前導區）';
+      rareStatus.textContent = '高機率仍有稀有位';
+      estRounds.textContent = calcRoundRange(midArr[0], midArr[1]);
+      adviceList.innerHTML =
+        '<li>已偵測到 6 星或連續 5 星前導訊號' + targetStr + '，顯示機台卡盤正往大獎區段推進。</li>' +
+        '<li>依目前推進速度（1 局 ' + appConfig.cardsPerRound + ' 張），預計還需再打 <strong>' + calcRoundRange(midArr[0], midArr[1]) + '</strong> 可進入 6 星放卡點。</li>' +
+        '<li>建議先單機低成本推進 <strong>2～3 局</strong>，觀察地圖是否更頻繁出現 6 星再決定是否雙開。</li>';
+      return;
+    }
+
+    if (lowOnlyRounds >= 3) {
+      badge.className = 'status-pill pill-stop';
+      badge.textContent = '建議換台（進入沙漠期）';
+      rareStatus.textContent = '稀有位已空或極遠';
+      estRounds.textContent = '超過 ' + Math.ceil(12 / (appConfig.cardsPerRound || 1)) + ' 局以上';
+      adviceList.innerHTML =
+        '<li>連續 3 局地圖皆只有低星角色，且無任何 5～6 星前導卡掉落，代表機台處於<strong>箱尾或純過渡段</strong>。</li>' +
+        '<li>繼續推進會耗費過多時間與零錢，建議直接更換其他機台探路。</li>';
+      return;
+    }
+
+    badge.className = 'status-pill pill-probe';
+    badge.textContent = '訊號不足，建議補齊 3 局';
+    rareStatus.textContent = '尚待觀察（樣本不足）';
+    estRounds.textContent = '請再輸入 ' + (3 - validRounds.length) + ' 局';
+    adviceList.innerHTML =
+      '<li>目前僅輸入 <strong>' + validRounds.length + ' 局</strong>且尚未出現明顯高星訊號，可能是剛過渡完低星段。</li>' +
+      '<li>建議再打 <strong>' + (3 - validRounds.length) + ' 局</strong>並補齊紀錄，若仍全為低星即可果斷換台。</li>';
+  }
+
+  // 全域事件委派：相容所有 iOS Safari 點擊與託管環境
+  document.addEventListener('click', function(e) {
+    var target = e.target;
+    while (target && target !== document) {
+      var action = target.getAttribute('data-action');
+      if (action) {
+        e.preventDefault();
+        if (action === 'nav') {
+          switchMainView(target.getAttribute('data-view'));
+        } else if (action === 'switch-round') {
+          switchRound(Number(target.getAttribute('data-round')));
+        } else if (action === 'add-map') {
+          addMapPoke(target.getAttribute('data-name'), Number(target.getAttribute('data-star')));
+        } else if (action === 'remove-slot') {
+          removeMapSlot(Number(target.getAttribute('data-slot')));
+        } else if (action === 'set-drop') {
+          setDrop(Number(target.getAttribute('data-star')), target.getAttribute('data-label'));
+        } else if (action === 'clear-round') {
+          rounds[currentRound] = { map: [], dropStar: null, dropLabel: '' };
+          saveAllStorage();
+          renderUI();
+        } else if (action === 'reset-all') {
+          for (var i = 0; i < 3; i++) rounds[i] = { map: [], dropStar: null, dropLabel: '' };
+          currentRound = 0;
+          saveAllStorage();
+          switchRound(0);
+        } else if (action === 'save-config') {
+          var t = document.getElementById('cfgTitle').value.trim();
+          if (t) appConfig.title = t;
+          appConfig.cardsPerRound = Number(document.getElementById('cfgCardsPerRound').value) || 1;
+          appConfig.totalCards = Number(document.getElementById('cfgTotalCards').value) || 28;
+          appConfig.nearRange = document.getElementById('cfgNearRange').value.trim() || '2-5';
+          appConfig.midRange = document.getElementById('cfgMidRange').value.trim() || '4-8';
+          appConfig.universalTeam = document.getElementById('cfgUniversalTeam').value.trim() || defaultConfig.universalTeam;
+          appConfig.memo = document.getElementById('cfgMemo').value;
+          saveAllStorage();
+          applyConfigToUI();
+          analyzeRounds();
+          alert('✅ 設定已儲存！');
+        } else if (action === 'add-six-star') {
+          var input = document.getElementById('newSixStarName');
+          var val = input.value.trim();
+          if (val && appConfig.sixStars.indexOf(val) === -1) {
+            appConfig.sixStars.push(val);
+            saveAllStorage();
+            applyConfigToUI();
+          }
+          input.value = '';
+        } else if (action === 'del-six') {
+          var sIdx = Number(target.getAttribute('data-idx'));
+          if (appConfig.sixStars.length > 1) {
+            appConfig.sixStars.splice(sIdx, 1);
+            saveAllStorage();
+            applyConfigToUI();
+          }
+        } else if (action === 'add-boss') {
+          var bName = document.getElementById('newBossName').value.trim();
+          var bType = document.getElementById('newBossType').value.trim() || '自訂屬性';
+          var bWeak = document.getElementById('newBossWeak').value.trim();
+          var bTeam = document.getElementById('newBossTeam').value.trim();
+          if (!bName || !bWeak || !bTeam) {
+            alert('請填寫角色名稱、有效剋屬與推薦打手！');
+            return;
+          }
+          appConfig.bosses.unshift({ name: bName, type: bType, weak: bWeak, team: bTeam });
+          saveAllStorage();
+          applyConfigToUI();
+          document.getElementById('newBossName').value = '';
+          document.getElementById('newBossType').value = '';
+          document.getElementById('newBossWeak').value = '';
+          document.getElementById('newBossTeam').value = '';
+          alert('✅ 已新增至剋屬速查表最上方！');
+        } else if (action === 'del-boss') {
+          var bIdx = Number(target.getAttribute('data-idx'));
+          if (confirm('確定要刪除此攻略卡片嗎？')) {
+            appConfig.bosses.splice(bIdx, 1);
+            saveAllStorage();
+            applyConfigToUI();
+          }
+        } else if (action === 'copy-share') {
+          var jsonStr = JSON.stringify(appConfig);
+          var b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+          var shareText = 'MEZASTAR_CFG:' + b64;
+          prompt('請長按全選並複製下方同步碼傳給夥伴：', shareText);
+        } else if (action === 'import-share') {
+          var raw = prompt('請貼上夥伴傳給你的「MEZASTAR_CFG:...」同步碼：');
+          if (raw) {
+            try {
+              var cleaned = raw.trim().replace(/^MEZASTAR_CFG:/, '');
+              var decoded = decodeURIComponent(escape(atob(cleaned)));
+              var imported = JSON.parse(decoded);
+              if (imported && Array.isArray(imported.sixStars)) {
+                for (var key in imported) {
+                  if (imported.hasOwnProperty(key)) appConfig[key] = imported[key];
+                }
+                saveAllStorage();
+                applyConfigToUI();
+                analyzeRounds();
+                alert('✅ 同步成功！');
+              }
+            } catch (err) {
+              alert('❌ 同步碼格式錯誤');
+            }
+          }
+        } else if (action === 'export-html') {
+          var finalHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+          var blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'mezastar_ios_helper_v2.html';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        } else if (action === 'restore-default') {
+          if (confirm('確定要恢復預設設定嗎？')) {
+            try { window.localStorage.removeItem('mezastar_config_v5'); } catch (err) {}
+            appConfig = JSON.parse(JSON.stringify(defaultConfig));
+            applyConfigToUI();
+            analyzeRounds();
+            alert('已恢復預設！');
+          }
+        }
+        return;
+      }
+      target = target.parentNode;
+    }
+  }, false);
+
+  loadAllStorage();
+  applyConfigToUI();
+  renderUI();
+</script>
+</body>
+</html>
